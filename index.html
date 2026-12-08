@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087a4b"><meta name="description" content="UPAY Nigerian payments app starter">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/upay.svg">
+<title>UPAY</title>
+<style>
+:root{--green:#087a4b;--deep:#075b3a;--mint:#e9f7ef;--ink:#14231b;--muted:#718078;--line:#e7eee9;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,var(--deep),#0a8d55);color:white;padding:22px 18px 28px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;font-size:23px;letter-spacing:1px}.mark{display:inline-grid;place-items:center;background:#fff;color:var(--green);width:34px;height:34px;border-radius:11px;margin-right:8px;font-weight:900}
+.pill{font-size:11px;background:#ffffff24;border:1px solid #ffffff50;padding:6px 10px;border-radius:20px}
+.greeting{margin-top:28px;color:#d8f2e4}.balance{font-size:31px;font-weight:800;margin:5px 0 2px}.sub{font-size:12px;color:#d8f2e4}
+main{max-width:520px;margin:auto;padding:0 15px 100px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:-2px}
+.action{border:0;background:white;border-radius:16px;padding:14px 5px 11px;box-shadow:0 5px 18px #12351d0c;color:var(--ink);font-weight:650;font-size:11px}
+.action b{display:grid;place-items:center;margin:0 auto 8px;background:var(--mint);color:var(--green);width:38px;height:38px;border-radius:13px;font-size:19px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.notice{background:#fff8e8;border:1px solid #f2dfae;color:#725314;border-radius:14px;padding:12px;font-size:12px;line-height:1.5;margin-top:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.status{font-size:11px;color:#8a5a00;background:#fff2d5;padding:6px 9px;border-radius:20px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:3}
+.nav button{border:0;background:none;color:#839087;font-size:10px;font-weight:650;display:grid;gap:4px;justify-items:center}.nav button span{font-size:19px}.nav button.active{color:var(--green)}
+.page{display:none}.page.active{display:block}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:12px;color:#526258;font-weight:650}.field input,.field select{width:100%;padding:13px;border:1px solid #dce7df;border-radius:12px;font:inherit;background:white}
+.primary{width:100%;padding:14px;border:0;border-radius:13px;background:var(--green);color:white;font-weight:750;font-size:14px}.primary:disabled{opacity:.55}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.tile{display:flex;align-items:center;gap:12px}.ico{width:40px;height:40px;border-radius:13px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-size:19px}
+.list{display:grid;gap:10px}.hidden{display:none!important}
+</style></head>
+<body>
+<header>
+ <div class="top"><div class="brand"><span class="mark">U</span>UPAY</div><span class="pill">NIGERIA · NGN</span></div>
+ <div class="greeting">Welcome to UPAY</div><div class="balance">₦ — — —</div><div class="sub">Wallet balance · Not connected to a payment provider</div>
+</header>
+<main>
+ <section id="home" class="page active">
+  <div class="quick">
+   <button class="action" onclick="go('fund')"><b>＋</b>Add money</button>
+   <button class="action" onclick="go('transfer')"><b>↗</b>Transfer</button>
+   <button class="action" onclick="go('bills')"><b>▤</b>Pay bills</button>
+   <button class="action" onclick="go('airtime')"><b>▯</b>Airtime</button>
+  </div>
+  <div class="notice"><strong>Setup required before real payments.</strong><br>UPAY is currently a starter interface. No deposits, transfers or bill payments are processed. Connect a licensed financial institution/payment partner and complete compliance checks before enabling money movement.</div>
+  <div class="section"><h2>Services</h2><span class="muted">Coming online after integration</span></div>
+  <div class="card list">
+   <div class="row"><div class="tile"><div class="ico">🏦</div><div><strong>Bank transfer</strong><div class="muted">Send to Nigerian banks</div></div></div><span class="status">Pending</span></div>
+   <hr style="border:0;border-top:1px solid var(--line);width:100%">
+   <div class="row"><div class="tile"><div class="ico">📱</div><div><strong>Airtime & data</strong><div class="muted">All major networks</div></div></div><span class="status">Pending</span></div>
+   <hr style="border:0;border-top:1px solid var(--line);width:100%">
+   <div class="row"><div class="tile"><div class="ico">💡</div><div><strong>Bill payments</strong><div class="muted">Electricity, TV and more</div></div></div><span class="status">Pending</span></div>
+  </div>
+  <div class="section"><h2>Recent activity</h2></div>
+  <div class="card small">Your real transactions will appear here after secure account and payment-provider integration.</div>
+ </section>
+ <section id="fund" class="page">
+  <div class="section"><h2>Add money</h2></div>
+  <div class="card"><div class="ico">＋</div><h3>Fund your UPAY wallet</h3><p class="small">Deposits are not enabled yet. A partner-controlled payment checkout and verified webhook are required before funds can be credited.</p><button class="primary" disabled>Deposits not enabled</button></div>
+ </section>
+ <section id="transfer" class="page">
+  <div class="section"><h2>Bank transfer</h2></div>
+  <div class="card">
+   <div class="field"><label>Bank</label><select disabled><option>Bank list will load from provider</option></select></div>
+   <div class="field"><label>Account number</label><input inputmode="numeric" placeholder="10-digit account number" disabled></div>
+   <div class="field"><label>Amount (₦)</label><input inputmode="decimal" placeholder="0.00" disabled></div>
+   <div class="field"><label>Narration</label><input placeholder="What is this transfer for?" disabled></div>
+   <button class="primary" disabled>Transfers not enabled</button>
+   <p class="small">The live transfer flow must verify the beneficiary, show the confirmed account name, require transaction PIN/step-up authentication, and verify final provider status.</p>
+  </div>
+ </section>
+ <section id="bills" class="page">
+  <div class="section"><h2>Bill payments</h2></div><div class="card small">Electricity, TV subscriptions and other billers will be connected through an approved bill-payment provider. Payments are currently disabled.</div>
+ </section>
+ <section id="airtime" class="page">
+  <div class="section"><h2>Airtime & data</h2></div><div class="card small">MTN, Airtel, Glo and 9mobile services will be added through a payment/bills partner. Purchases are currently disabled.</div>
+ </section>
+ <section id="profile" class="page">
+  <div class="section"><h2>Account & security</h2></div>
+  <div class="card list">
+   <div class="row"><strong>Identity verification (KYC)</strong><span class="status">Not started</span></div>
+   <hr style="border:0;border-top:1px solid var(--line);width:100%">
+   <div class="row"><strong>Transaction PIN</strong><span class="status">Not configured</span></div>
+   <hr style="border:0;border-top:1px solid var(--line);width:100%">
+   <div class="row"><strong>Biometric login</strong><span class="status">Not configured</span></div>
+   <hr style="border:0;border-top:1px solid var(--line);width:100%">
+   <div class="row"><strong>Support</strong><span class="muted">Contact details pending</span></div>
+  </div>
+  <p class="small">Do not enter real bank passwords, card PINs, OTPs or BVN details into this starter app.</p>
+ </section>
+</main>
+<nav class="nav">
+ <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
+ <button data-page="fund" onclick="go('fund')"><span>＋</span>Add money</button>
+ <button data-page="transfer" onclick="go('transfer')"><span>↗</span>Transfer</button>
+ <button data-page="profile" onclick="go('profile')"><span>☺</span>Profile</button>
+</nav>
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
